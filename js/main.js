@@ -1,4 +1,6 @@
 /* Loads each page from its own HTML file. Serve using a local HTTP server or GitHub Pages. */
+document.addEventListener('contextmenu', event => event.preventDefault());
+
 window.weddingReady = (async function () {
   const names = ['welcome', 'invitation', 'events', 'journey', 'venue', 'live'];
   const main = document.getElementById('main');

@@ -6,6 +6,13 @@
 .live-player { width: min(100%, 720px); aspect-ratio: 16 / 9; min-height: 200px; border: 0; border-radius: 16px; margin: 8px auto; }
 
 #welcome .arch { container-type: inline-size; }
+body, body * { -webkit-touch-callout: none; }
+@media (pointer: coarse) {
+  body, body * {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
 #welcome h1 {
   font-size: clamp(1.5rem, 9vw, 5.5rem);
   font-size: clamp(1.5rem, 13cqi, 5.5rem);
