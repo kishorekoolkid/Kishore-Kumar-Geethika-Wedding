@@ -3,4 +3,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css"></head><body>
 <header class="site-header"><a class="brand" href="#welcome"><span class="logo">G<span>♥</span>K</span><span><b>Geethika &amp; Kishore Kumar</b><small>OUR WEDDING INVITATION</small></span></a><nav aria-label="Main navigation"><a href="#welcome">Home</a><a href="#invitation">Invitation</a><a href="#events">Events</a><a href="#journey">Our Journey</a><a href="#venue">Venue</a><a href="#live" id="navLive">Live</a></nav></header><main id="main"><div class="loading-message" role="status">Preparing your invitation…</div></main><footer>Geethika ♥ Kishore Kumar <span>21 · 12 · 2026</span></footer>
+<dialog class="photo-viewer" id="photoViewer" aria-labelledby="photoViewerTitle">
+  <header class="photo-viewer-header">
+    <h2 id="photoViewerTitle"></h2>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </header>
+  <div class="photo-viewer-stage"><img id="photoViewerImage" alt=""></div>
+  <ul class="photo-viewer-thumbnails" id="photoViewerThumbnails" aria-label="Photos in this gallery"></ul>
+</dialog>
 <script src="js/config.js"></script><script src="js/main.js"></script><script src="js/events.js"></script><script src="js/gallery.js"></script><script src="js/livestream.js"></script></body></html>
