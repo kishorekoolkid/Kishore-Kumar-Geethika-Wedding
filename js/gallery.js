@@ -33,7 +33,7 @@ window.setupGallery = async function () {
         for (const gallery of rotating) {
             gallery.index = (gallery.index + 1) % gallery.photos.length;
         }
-        await showGalleryPhotos(rotating, 5000);
+        await showGalleryPhotos(rotating, 3000);
     }
 };
 
