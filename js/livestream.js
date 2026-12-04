@@ -13,15 +13,17 @@ window.setupLivestream = function () {
 
     const videoId = youtubeURL.match(/^https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:live\/|embed\/|watch\?(?:[^#]*&)?v=)|youtu\.be\/)([\w-]{11})(?=[?&#/]|$)/i)?.[1];
     if (videoId) {
+        const frame = document.createElement('div');
+        frame.className = 'live-player';
         const player = document.createElement('iframe');
-        player.className = 'live-player';
         player.title = 'Wedding livestream on YouTube';
         player.src = `https://www.youtube.com/embed/${videoId}?playsinline=1`;
         player.loading = 'lazy';
         player.referrerPolicy = 'strict-origin-when-cross-origin';
         player.allow = 'encrypted-media; picture-in-picture; fullscreen';
         player.allowFullscreen = true;
-        document.getElementById('liveIllustration').replaceWith(player);
+        frame.append(player);
+        document.getElementById('liveIllustration').replaceWith(frame);
     }
 
     const link = document.createElement('a');
