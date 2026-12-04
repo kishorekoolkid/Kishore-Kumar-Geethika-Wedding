@@ -64,11 +64,13 @@ function setupPhotoViewer(galleries) {
     const preview = document.getElementById('photoViewerImage');
     const thumbnails = document.getElementById('photoViewerThumbnails');
     let slideshowTimer;
+    let zoomAnimation;
     viewer.addEventListener('click', event => {
         if (event.target === viewer) viewer.close();
     });
     viewer.addEventListener('close', () => {
         clearTimeout(slideshowTimer);
+        zoomAnimation?.cancel();
         preview.removeAttribute('src');
         thumbnails.replaceChildren();
     });
@@ -84,6 +86,7 @@ function setupPhotoViewer(galleries) {
             let selected;
             const showPhoto = index => {
                 clearTimeout(slideshowTimer);
+                zoomAnimation?.cancel();
                 if (!viewer.open) return;
                 const button = buttons[index];
                 selected?.setAttribute('aria-pressed', 'false');
@@ -93,6 +96,12 @@ function setupPhotoViewer(galleries) {
                 preview.alt = `${gallery.title}, photo ${index + 1} of ${gallery.photos.length}`;
                 button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
                 if (buttons.length > 1) {
+                    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        zoomAnimation = preview.animate?.([
+                            { transform: 'scale(1)' },
+                            { transform: 'scale(1.3)' }
+                        ], { delay: 100, duration: 2900, fill: 'forwards' });
+                    }
                     slideshowTimer = setTimeout(() => showPhoto((index + 1) % buttons.length), 3000);
                 }
             };
