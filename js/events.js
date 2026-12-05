@@ -2,6 +2,7 @@
 window.setupEvents = function () {
     const { events, reception } = WEDDING_CONFIG;
     const cards = [
+        { folder: 'haldi', ...events.haldi },
         { folder: 'mehandi', ...events.mehendi },
         { folder: 'sangeeth', ...events.sangeet },
         {
