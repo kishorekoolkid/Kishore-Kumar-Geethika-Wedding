@@ -1,13 +1,23 @@
 /* Wedding countdown and YouTube Live player. */
-window.setupLivestream = function () {
-    const c = WEDDING_CONFIG, date = new Date(c.livestream.startISO || c.wedding.dateISO);
-    const countdown = document.getElementById('countdown');
+function startWeddingCountdown(countdown, dateISO) {
+    const date = new Date(dateISO);
     function tick() {
-        const ms = date - Date.now(); if (ms <= 0) { countdown.textContent = 'Our wedding day is here!'; return; }
+        const ms = date - Date.now();
+        if (ms <= 0) {
+            countdown.textContent = 'Our wedding day is here!';
+            return;
+        }
         const units = [[Math.floor(ms / 86400000), 'Days'], [Math.floor(ms / 3600000) % 24, 'Hours'], [Math.floor(ms / 60000) % 60, 'Minutes'], [Math.floor(ms / 1000) % 60, 'Seconds']];
         countdown.innerHTML = units.map(([v, label]) => `<span><b>${String(v).padStart(2, '0')}</b><small>${label}</small></span>`).join('');
+        setTimeout(tick, 1000);
     }
-    tick(); setInterval(tick, 1000);
+    tick();
+}
+
+window.setupLivestream = function () {
+    const c = WEDDING_CONFIG;
+    startWeddingCountdown(document.getElementById('journeyCountdown'), c.wedding.dateISO);
+    startWeddingCountdown(document.getElementById('countdown'), c.livestream.startISO || c.wedding.dateISO);
     const { youtubeURL } = c.livestream;
     if (!youtubeURL) return;
 
