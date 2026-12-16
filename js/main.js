@@ -13,7 +13,8 @@ window.weddingReady = (async function () {
     main.innerHTML = sections.join('\n');
     applyWeddingDetails();
     window.setupEvents(); window.setupGallery(); window.setupLivestream();
-    setupPageNavigation(main);
+    // The initial fragment target only exists after the sections load.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     document.addEventListener('click', showGoldenGlitter);
   } catch (error) {
     main.innerHTML = '<div class="loading-message"><h2>Unable to load invitation pages</h2><p>Run the included preview server (see README.md) or deploy to GitHub Pages. Opening index.html directly with file:// does not support HTML fragments in most browsers.</p></div>';
@@ -40,52 +41,6 @@ function showGoldenGlitter() {
   document.body.append(shower);
   shower.showPopover?.();
   setTimeout(() => shower.remove(), 2550);
-}
-
-function setupPageNavigation(main) {
-  const pages = Array.from(main.querySelectorAll('.section'));
-  const navigation = document.querySelectorAll('.site-header nav a');
-  let activePage;
-
-  function fitPage() {
-    if (!activePage || activePage.id === 'welcome') return;
-
-    const frame = activePage.querySelector('.frame');
-    frame.style.removeProperty('--page-scale');
-    const { paddingTop, paddingBottom } = getComputedStyle(activePage);
-    const availableHeight = activePage.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
-    const frameHeight = frame.offsetHeight;
-    if (availableHeight > 0 && frameHeight > availableHeight) {
-      frame.style.setProperty('--page-scale', (availableHeight - 1) / frameHeight);
-    }
-  }
-
-  function openPage(moveFocus) {
-    const page = pages.find(section => `#${section.id}` === location.hash) ?? pages[0];
-    activePage = page;
-    document.body.classList.toggle('welcome-open', page.id === 'welcome');
-    for (const section of pages) {
-      section.hidden = section !== page;
-      section.classList.toggle('section-entering', section === page);
-    }
-    for (const link of navigation) {
-      if (link.hash === `#${page.id}`) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-    fitPage();
-    if (moveFocus) {
-      const heading = page.querySelector('h1, h2');
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }
-
-  openPage(false);
-  window.addEventListener('hashchange', () => openPage(true));
-  if ('ResizeObserver' in window) new ResizeObserver(fitPage).observe(main);
-  else window.addEventListener('resize', fitPage);
-  document.fonts?.ready.then(fitPage);
 }
 
 function applyWeddingDetails() {
