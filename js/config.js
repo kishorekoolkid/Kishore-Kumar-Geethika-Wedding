@@ -1,5 +1,5 @@
 /* EDIT THIS FILE to update names, dates, venues, event schedules and livestream. */
-const haldiAndMehendiDate = '19 Dec 2026';
+const haldiAndMehendiDate = '18 Dec 2026';
 
 window.WEDDING_CONFIG = {
   couple: { bride: 'Geethika', groom: 'Kishore Kumar' },
